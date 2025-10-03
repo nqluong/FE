@@ -1,0 +1,18 @@
+# Bỏ toàn bộ node_modules ở mọi project con
+**/node_modules/
+
+# Angular
+**/dist/
+**/.angular/
+**/out-tsc/
+**/coverage/
+
+# TypeScript
+**/*.tsbuildinfo
+
+# Logs
+**/*.log
+
+# Env files
+**/.env
+**/.env.local

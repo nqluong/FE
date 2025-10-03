@@ -157,5 +157,6 @@ function clearAll() {
     updateCount();
 }
 
+
 updateCount();
 
