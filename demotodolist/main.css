@@ -1,0 +1,227 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.todo-app {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 700px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.todo-app__title {
+    font-size: 48px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 30px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.todo-app__controls,
+.todo-app__search-controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.todo-app__search-controls {
+    margin-bottom: 20px;
+}
+
+.todo-app__input,
+.todo-app__search-input {
+    flex: 1;
+    padding: 16px 20px;
+    font-size: 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    outline: none;
+    transition: all 0.3s;
+}
+
+.todo-app__input:focus,
+.todo-app__search-input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.todo-app__add-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    font-size: 28px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.todo-app__add-btn:hover,
+.todo-app__search-btn:hover {
+    transform: translateY(-2px);
+}
+
+.todo-app__search-btn {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    color: white;
+    border: none;
+    padding: 0 24px;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+    font-weight: 600;
+}
+
+#validation {
+    color: #e74c3c;
+    font-size: 14px;
+    margin: 8px 0;
+    min-height: 20px;
+}
+
+.todo-app__list {
+    flex: 1;
+    overflow-y: auto;
+    margin: 20px 0;
+    padding-right: 10px;
+}
+
+.todo-app__list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.todo-app__list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.todo-app__list::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 10px;
+}
+
+.todo-app__item {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    margin-bottom: 12px;
+    padding: 20px 25px;
+    border-radius: 12px;
+    transition: all 0.3s;
+    cursor: move;
+}
+
+.todo-app__item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.todo-app__item.dragging {
+    opacity: 0.5;
+}
+
+.todo-app__item.drag-over {
+    border: 2px dashed #667eea;
+}
+
+.drag-handle {
+    margin-right: 15px;
+    color: #95a5a6;
+    font-size: 20px;
+    cursor: grab;
+}
+
+.drag-handle:active {
+    cursor: grabbing;
+}
+
+.todo-app__display {
+    font-size: 18px;
+    color: #2c3e50;
+    flex: 1;
+    word-wrap: break-word;
+    padding-right: 20px;
+}
+
+.icon-trash {
+    color: #e74c3c;
+    font-size: 20px;
+    cursor: pointer;
+    opacity: 0;
+    transition: all 0.3s;
+}
+
+.todo-app__item:hover .icon-trash {
+    opacity: 1;
+}
+
+.icon-trash:hover {
+    transform: scale(1.2);
+}
+
+.todo-app__actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 2px solid #e0e0e0;
+}
+
+.todo-app__info {
+    font-size: 16px;
+    color: #7f8c8d;
+    font-weight: 500;
+}
+
+.todo-app__clear-btn {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+}
+
+.todo-app__clear-btn:hover {
+    transform: translateY(-2px);
+}
+
+.empty-state {
+    text-align: center;
+    color: #95a5a6;
+    font-size: 18px;
+    padding: 40px 20px;
+}
+
+.empty-state i {
+    font-size: 60px;
+    margin-bottom: 20px;
+    opacity: 0.3;
+}
